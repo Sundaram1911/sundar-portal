@@ -1,0 +1,516 @@
+{
+  "moduleMetadata": {
+    "name": "ink-n-iron",
+    "displayName": "Ink N Iron",
+    "description": "Ink N Iron Clothing Brand",
+    "defaultDataSource": "default",
+    "menuIconUrl": "media-files-storage/f967d2c0421de60c6d836d06f04bd8bc-ChatGPT Image Sep 28, 2025, 03_32_29 PM.png",
+    "menuSequenceNumber": 2,
+    "isSystem": false,
+    "models": [
+      {
+        "singularName": "product",
+        "pluralName": "products",
+        "displayName": "Product",
+        "description": "Product",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "product",
+        "isChild": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": true,
+        "fields": [
+          {
+            "name": "name",
+            "displayName": "Name",
+            "description": "Name",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "slug",
+            "displayName": "Slug",
+            "description": "Slug",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "price",
+            "displayName": "Price",
+            "description": "Price",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "originalPrice",
+            "displayName": "Original Price",
+            "description": "Original Price",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "discount",
+            "displayName": "Discount",
+            "description": "Discount",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "description",
+            "displayName": "Description",
+            "description": "Description",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "quantity",
+            "displayName": "Quantity",
+            "description": "Quantity",
+            "type": "int",
+            "ormType": "integer",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "stock",
+            "displayName": "Stock",
+            "description": "Stock",
+            "type": "int",
+            "ormType": "integer",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "images",
+            "displayName": "Images",
+            "description": "Images",
+            "type": "mediaMultiple",
+            "ormType": "varchar",
+            "isSystem": false,
+            "mediaTypes": [
+              "image",
+              "video"
+            ],
+            "mediaMaxSizeKb": 20480,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "mediaStorageProviderUserKey": "default-filesystem"
+          },
+          {
+            "name": "shippingClass",
+            "displayName": "Shipping Class",
+            "description": "Shipping Class",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "featured",
+            "displayName": "Featured",
+            "description": "Featured",
+            "type": "boolean",
+            "ormType": "boolean",
+            "isSystem": false,
+            "defaultValue": null,
+            "required": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "isVisible",
+            "displayName": "Is Visible",
+            "description": "Is Visible",
+            "type": "boolean",
+            "ormType": "boolean",
+            "isSystem": false,
+            "defaultValue": null,
+            "required": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "sku",
+            "displayName": "SKU",
+            "description": "SKU",
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false
+          }
+        ]
+      }
+    ]
+  },
+  "roles": [],
+  "users": [],
+  "actions": [
+    {
+      "displayName": "ink-n-iron Home",
+      "name": "ink-n-iron-home-action",
+      "type": "custom",
+      "domain": "",
+      "context": "",
+      "customComponent": "/admin/core/ink-n-iron/home",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "",
+      "moduleUserKey": "ink-n-iron",
+      "modelUserKey": ""
+    },
+    {
+      "displayName": "Product List Action",
+      "name": "product-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "/admin/address-master/product/all",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "product-list-view",
+      "moduleUserKey": "ink-n-iron",
+      "modelUserKey": "product"
+    }
+  ],
+  "menus": [
+    {
+      "displayName": "Home",
+      "name": "ink-n-iron-home-menu",
+      "sequenceNumber": 1,
+      "actionUserKey": "ink-n-iron-home-action",
+      "moduleUserKey": "ink-n-iron",
+      "parentMenuItemUserKey": ""
+    },
+    {
+      "displayName": "Product",
+      "name": "product-menu-item",
+      "sequenceNumber": 1,
+      "actionUserKey": "product-list-action",
+      "moduleUserKey": "ink-n-iron",
+      "parentMenuItemUserKey": ""
+    }
+  ],
+  "views": [
+    {
+      "name": "product-list-view",
+      "displayName": "Product",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ink-n-iron",
+      "modelUserKey": "product",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "name"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "product-form-view",
+      "displayName": "Product",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ink-n-iron",
+      "modelUserKey": "product",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Product",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "sheet-1"
+            },
+            "children": [
+              {
+                "type": "row",
+                "attrs": {
+                  "name": "sheet-1"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-1",
+                      "label": "",
+                      "className": "col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "name"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "price"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "originalPrice"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "description"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "sku"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "shippingClass"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "isVisible"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-2",
+                      "label": "",
+                      "className": "col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "slug"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "quantity"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "discount"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "stock"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "images"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "featured"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "emailTemplates": [],
+  "smsTemplates": [],
+  "mediaStorageProviders": [],
+  "securityRules": []
+}

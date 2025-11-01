@@ -1,0 +1,31 @@
+import { CommonEntity } from '@solidstarters/solid-core';
+import { Entity, Column } from 'typeorm'
+
+@Entity('product')
+export class Product extends CommonEntity {
+    @Column({ type: "varchar", nullable: true })
+    name: string;
+    @Column({ type: "varchar", nullable: true })
+    slug: string;
+    @Column({ type: "varchar", nullable: true })
+    price: string;
+    @Column({ type: "integer", nullable: true })
+    quantity: number;
+    @Column({ type: "varchar", nullable: true })
+    originalPrice: string;
+    @Column({ type: "varchar", nullable: true })
+    discount: string;
+    @Column({ type: "varchar", nullable: true })
+    description: string;
+    @Column({ type: "integer", nullable: true })
+    stock: number;
+    @Column({ type: "varchar", nullable: true })
+    shippingClass: string;
+    @Column({ type: "boolean", nullable: true, default: false })
+    featured: boolean = false;
+    @Column({ type: "boolean", nullable: true, default: false })
+    isVisible: boolean = false;
+
+@Column({ type: "varchar", nullable: true })
+sku: string;
+}
