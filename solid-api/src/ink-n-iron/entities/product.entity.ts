@@ -1,4 +1,4 @@
-import { CommonEntity } from '@solidstarters/solid-core';
+import { CommonEntity } from '@solidxai/core';
 import { Entity, Column } from 'typeorm'
 
 @Entity('product')
