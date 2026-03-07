@@ -4,10 +4,9 @@ import { Product } from './entities/product.entity';
 import { ProductService } from './services/product.service';
 import { ProductController } from './controllers/product.controller';
 import { ProductRepository } from './repositories/product.repository';
-
 @Module({
     imports: [TypeOrmModule.forFeature([Product])],
     controllers: [ProductController],
     providers: [ProductService, ProductRepository],
 })
-export class InkNIronModule {}
+export class EcomModule { }

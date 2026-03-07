@@ -7,7 +7,7 @@ import { DefaultDBModule } from './app-default-database.module';
 import { WinstonModule } from 'nest-winston';
 import { WinstonLoggerConfig } from '@solidxai/core';
 import { ClsModule } from 'nestjs-cls';
-import { InkNIronModule } from './ink-n-iron/ink-n-iron.module';
+import { EcomModule } from './ecom/ecom.module';
 
 
 @Module({
@@ -29,7 +29,7 @@ import { InkNIronModule } from './ink-n-iron/ink-n-iron.module';
         mount: true,
       }
     }),
-    InkNIronModule, // Explicitly import TemplePortalModule
+    EcomModule, // Explicitly import TemplePortalModule
   ],
   controllers: [],
   providers: [
