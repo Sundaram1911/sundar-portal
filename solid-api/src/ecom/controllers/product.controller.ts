@@ -1,93 +1,106 @@
-import { Controller, Post, Body, Param, UploadedFiles, UseInterceptors, Put, Get, Query, Delete, Patch } from '@nestjs/common';
+import { Controller, Post, Body, Param, UploadedFiles, UseInterceptors, Put, Get, Query, Delete, Patch, UseGuards } from '@nestjs/common';
 import { AnyFilesInterceptor } from "@nestjs/platform-express";
-import { ApiBearerAuth, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiQuery, ApiTags } from '@nestjs/swagger';
 import { ProductService } from '../services/product.service';
 import { CreateProductDto } from '../dtos/create-product.dto';
 import { UpdateProductDto } from '../dtos/update-product.dto';
+import { Public, Auth, AuthType } from '@solidxai/core';
+import { EcomAuthGuard } from '../guards/ecom-auth.guard';
+import { EcomPublic } from '../decorators/ecom-public.decorator';
 
 enum ShowSoftDeleted {
   INCLUSIVE = "inclusive",
   EXCLUSIVE = "exclusive",
 }
 
-@ApiTags('Ink N Iron')
+@ApiTags('Ecom')
 @Controller('product')
+@UseGuards(EcomAuthGuard)
 export class ProductController {
-  constructor(private readonly service: ProductService) {}
+  constructor(private readonly service: ProductService) { }
 
-  @ApiBearerAuth("jwt")
   @Post()
+  @Public()
+  @Auth(AuthType.None)
   @UseInterceptors(AnyFilesInterceptor())
   create(@Body() createDto: CreateProductDto, @UploadedFiles() files: Array<Express.Multer.File>) {
     return this.service.create(createDto, files);
   }
 
-  @ApiBearerAuth("jwt")
   @Post('/bulk')
+  @Public()
+  @Auth(AuthType.None)
   @UseInterceptors(AnyFilesInterceptor())
   insertMany(@Body() createDtos: CreateProductDto[], @UploadedFiles() filesArray: Express.Multer.File[][] = []) {
     return this.service.insertMany(createDtos, filesArray);
   }
 
-
-  @ApiBearerAuth("jwt")
   @Put(':id')
+  @Public()
+  @Auth(AuthType.None)
   @UseInterceptors(AnyFilesInterceptor())
   update(@Param('id') id: number, @Body() updateDto: UpdateProductDto, @UploadedFiles() files: Array<Express.Multer.File>) {
     return this.service.update(id, updateDto, files);
   }
 
-  @ApiBearerAuth("jwt")
   @Patch(':id')
+  @Public()
+  @Auth(AuthType.None)
   @UseInterceptors(AnyFilesInterceptor())
   partialUpdate(@Param('id') id: number, @Body() updateDto: UpdateProductDto, @UploadedFiles() files: Array<Express.Multer.File>) {
     return this.service.update(id, updateDto, files, true);
   }
 
-  @ApiBearerAuth("jwt")
   @Post('/bulk-recover')
+  @Public()
+  @Auth(AuthType.None)
   async recoverMany(@Body() ids: number[]) {
     return this.service.recoverMany(ids);
   }
 
-  @ApiBearerAuth("jwt")
   @Get('/recover/:id')
+  @Public()
+  @Auth(AuthType.None)
   async recover(@Param('id') id: number) {
     return this.service.recover(id);
   }
-    
-  @ApiBearerAuth("jwt")
+
   @ApiQuery({ name: 'showSoftDeleted', required: false, enum: ShowSoftDeleted })
   @ApiQuery({ name: 'limit', required: false, type: Number })
   @ApiQuery({ name: 'offset', required: false, type: Number })
   @ApiQuery({ name: 'fields', required: false, type: Array })
-  @ApiQuery({ name: 'sort', required: false, type: Array }) 
+  @ApiQuery({ name: 'sort', required: false, type: Array })
   @ApiQuery({ name: 'groupBy', required: false, type: Array })
   @ApiQuery({ name: 'populate', required: false, type: Array })
   @ApiQuery({ name: 'populateMedia', required: false, type: Array })
   @ApiQuery({ name: 'filters', required: false, type: Array })
   @Get()
-  async findMany(@Query() query: any) { 
-    return this.service.find(query);  
+  @Public()
+  @Auth(AuthType.None)
+  @EcomPublic()
+  async findMany(@Query() query: any) {
+    return this.service.find(query);
   }
 
-  @ApiBearerAuth("jwt")
   @Get(':id')
+  @Public()
+  @Auth(AuthType.None)
+  @EcomPublic()
   async findOne(@Param('id') id: string, @Query() query: any) {
     return this.service.findOne(+id, query);
   }
 
-  @ApiBearerAuth("jwt")
   @Delete('/bulk')
+  @Public()
+  @Auth(AuthType.None)
   async deleteMany(@Body() ids: number[]) {
     return this.service.deleteMany(ids);
   }
 
-  @ApiBearerAuth("jwt")
   @Delete(':id')
+  @Public()
+  @Auth(AuthType.None)
   async delete(@Param('id') id: number) {
     return this.service.delete(id);
   }
-
-
 }

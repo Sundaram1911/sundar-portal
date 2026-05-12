@@ -5,7 +5,7 @@
     "description": "ecom Clothing Brand",
     "defaultDataSource": "default",
     "menuIconUrl": "",
-    "menuSequenceNumber": 2,
+    "menuSequenceNumber": 1,
     "isSystem": false,
     "models": [
       {
@@ -16,6 +16,7 @@
         "dataSource": "default",
         "dataSourceType": "postgres",
         "tableName": "product",
+        "userKeyFieldUserKey": "name",
         "isChild": false,
         "enableAuditTracking": true,
         "enableSoftDelete": false,
@@ -32,16 +33,17 @@
             "defaultValue": null,
             "min": null,
             "max": null,
-            "required": false,
-            "unique": false,
+            "required": true,
+            "unique": true,
             "index": false,
             "private": false,
             "encrypt": false,
             "encryptionType": null,
             "decryptWhen": null,
             "columnName": null,
-            "isUserKey": false,
-            "enableAuditTracking": false
+            "isUserKey": true,
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "slug",
@@ -62,7 +64,8 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "price",
@@ -83,7 +86,8 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "originalPrice",
@@ -104,7 +108,8 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "discount",
@@ -125,7 +130,8 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "description",
@@ -146,7 +152,8 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "quantity",
@@ -166,7 +173,8 @@
             "encryptionType": null,
             "decryptWhen": null,
             "columnName": null,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "stock",
@@ -186,7 +194,8 @@
             "encryptionType": null,
             "decryptWhen": null,
             "columnName": null,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "images",
@@ -229,7 +238,8 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "featured",
@@ -284,7 +294,89 @@
             "decryptWhen": null,
             "columnName": null,
             "isUserKey": false,
-            "enableAuditTracking": false
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "categoryId",
+            "displayName": "CategoryId",
+            "description": "CategoryId",
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": "products",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "category",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "productVariants",
+            "displayName": "Product Variants",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "one-to-many",
+            "relationCoModelFieldName": "productId",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "productVariant",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "productImages",
+            "displayName": "Product Images",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "one-to-many",
+            "relationCoModelFieldName": "productId",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "productImage",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
           }
         ]
       },
@@ -293,9 +385,10 @@
         "pluralName": "categories",
         "displayName": "Category",
         "description": "Product Categories",
-        "tableName": "category",
         "dataSource": "default",
         "dataSourceType": "postgres",
+        "tableName": "category",
+        "userKeyFieldUserKey": "name",
         "isChild": false,
         "enableAuditTracking": true,
         "enableSoftDelete": false,
@@ -305,25 +398,95 @@
           {
             "name": "name",
             "displayName": "Name",
+            "description": null,
             "type": "shortText",
             "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
             "required": true,
             "unique": true,
-            "isUserKey": true
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "slug",
             "displayName": "Slug",
+            "description": null,
             "type": "shortText",
             "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
             "required": true,
-            "unique": true
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
           },
           {
             "name": "description",
             "displayName": "Description",
+            "description": null,
             "type": "longText",
-            "ormType": "text"
+            "ormType": "text",
+            "isSystem": false,
+            "regexPattern": null,
+            "regexPatternNotMatchingErrorMsg": "Invalid regex pattern.",
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "products",
+            "displayName": "Products",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "one-to-many",
+            "relationCoModelFieldName": "categoryId",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "product",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
           }
         ]
       },
@@ -589,6 +752,1472 @@
             "columnName": null,
             "enableAuditTracking": true,
             "isMultiSelect": false
+          },
+          {
+            "name": "userId",
+            "displayName": "User Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "euser",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "addressId",
+            "displayName": "Address Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "address",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "orderItems",
+            "displayName": "Order Items",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "one-to-many",
+            "relationCoModelFieldName": "orderId",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "orderItem",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "euser",
+        "pluralName": "eusers",
+        "displayName": "Euser",
+        "description": "Consumer User",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "euser",
+        "userKeyFieldUserKey": "email",
+        "isChild": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "name",
+            "displayName": "Name",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "email",
+            "displayName": "Email",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "phone",
+            "displayName": "Phone",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "userId",
+            "displayName": "User Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "user",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "UuidExternalIdEntityComputedFieldProvider",
+            "computedFieldValueProviderCtxt": "{}",
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "role",
+            "displayName": "Role",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "password",
+            "displayName": "Password",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "address",
+            "displayName": "Address",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "one-to-many",
+            "relationCoModelFieldName": "userId",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "address",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "address",
+        "pluralName": "addresses",
+        "displayName": "Address",
+        "description": "Address Model",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "address",
+        "isChild": false,
+        "isLegacyTable": false,
+        "isLegacyTableWithId": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "fullName",
+            "displayName": "Full Name",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "phone",
+            "displayName": "Phone",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "addressLine1",
+            "displayName": "Address Line 1",
+            "description": null,
+            "type": "longText",
+            "ormType": "text",
+            "isSystem": false,
+            "regexPattern": "",
+            "regexPatternNotMatchingErrorMsg": "Invalid regex pattern",
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "city",
+            "displayName": "City",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "state",
+            "displayName": "State",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "pincode",
+            "displayName": "Pincode",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "country",
+            "displayName": "Country",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "userId",
+            "displayName": "UserId",
+            "description": "UserId",
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": "address",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "euser",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "subCategory",
+        "pluralName": "subCategories",
+        "displayName": "Sub Category",
+        "description": "Sub Category",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "sub_category",
+        "userKeyFieldUserKey": "name",
+        "isChild": false,
+        "isLegacyTable": false,
+        "isLegacyTableWithId": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "name",
+            "displayName": "Name",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          }
+        ]
+      },
+      {
+        "singularName": "productVariant",
+        "pluralName": "productVariants",
+        "displayName": "Product Variant",
+        "description": "Product Variant",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "product_variant",
+        "userKeyFieldUserKey": "sku",
+        "isChild": false,
+        "isLegacyTable": false,
+        "isLegacyTableWithId": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "size",
+            "displayName": "Size",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "color",
+            "displayName": "Color",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "stock",
+            "displayName": "Stock",
+            "description": null,
+            "type": "int",
+            "ormType": "integer",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "price",
+            "displayName": "Price",
+            "description": null,
+            "type": "decimal",
+            "ormType": "decimal",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "sku",
+            "displayName": "SKU",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "productId",
+            "displayName": "ProductId",
+            "description": "ProductId",
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": "productVariants",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "product",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "productImage",
+        "pluralName": "productImages",
+        "displayName": "Product Image",
+        "description": "Product Image",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "product_image",
+        "userKeyFieldUserKey": "imageId",
+        "isChild": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "productId",
+            "displayName": "ProductId",
+            "description": "ProductId",
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": "productImages",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "product",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "productImages",
+            "displayName": "Product Images",
+            "description": "Product Images",
+            "type": "mediaMultiple",
+            "ormType": "varchar",
+            "isSystem": false,
+            "mediaTypes": [
+              "image",
+              "video"
+            ],
+            "mediaMaxSizeKb": 20480,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "mediaStorageProviderUserKey": "default-filesystem"
+          },
+          {
+            "name": "imageId",
+            "displayName": "Image Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "productImage",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "AlphaNumExternalIdComputationProvider",
+            "computedFieldValueProviderCtxt": "{\n  \"prefix\": \"IM\",\n  \"length\": \"5\",\n  \"dynamicFieldPrefix\": \"\"\n}",
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "cart",
+        "pluralName": "carts",
+        "displayName": "Cart",
+        "description": "Cart",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "cart",
+        "userKeyFieldUserKey": "cartId",
+        "isChild": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "cartId",
+            "displayName": "Cart Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "cart",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "UuidExternalIdEntityComputedFieldProvider",
+            "computedFieldValueProviderCtxt": "[]",
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "userId",
+            "displayName": "User Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "euser",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "cartItems",
+            "displayName": "Cart Items",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "one-to-many",
+            "relationCoModelFieldName": "cartId",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "cartItem",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "cartItem",
+        "pluralName": "cartItems",
+        "displayName": "Cart item",
+        "description": "Cart item",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "cart_item",
+        "userKeyFieldUserKey": "cartItemId",
+        "isChild": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "cartItemId",
+            "displayName": "Cart Item Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "cartItem",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "UuidExternalIdEntityComputedFieldProvider",
+            "computedFieldValueProviderCtxt": "{}",
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "quantity",
+            "displayName": "Quantity",
+            "description": null,
+            "type": "int",
+            "ormType": "integer",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "productId",
+            "displayName": "Product Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "product",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "cartId",
+            "displayName": "CartId",
+            "description": "CartId",
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": "cartItems",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "cart",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "payment",
+        "pluralName": "payments",
+        "displayName": "Payment",
+        "description": "Payments",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "payment",
+        "userKeyFieldUserKey": "paymentId",
+        "isChild": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "paymentMethod",
+            "displayName": "Payment Method",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "transactionId",
+            "displayName": "Transaction Id",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "amount",
+            "displayName": "Amount",
+            "description": null,
+            "type": "decimal",
+            "ormType": "decimal",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "status",
+            "displayName": "Status",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "paidAt",
+            "displayName": "Paid At",
+            "description": null,
+            "type": "datetime",
+            "ormType": "timestamp",
+            "isSystem": false,
+            "defaultValue": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "paymentId",
+            "displayName": "Payment Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "payment",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "UuidExternalIdEntityComputedFieldProvider",
+            "computedFieldValueProviderCtxt": "{}",
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "orderId",
+            "displayName": "Order Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "order",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "shipment",
+        "pluralName": "shipments",
+        "displayName": "Shipment",
+        "description": "Shipments",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "shipment",
+        "userKeyFieldUserKey": "shipmentId",
+        "isChild": false,
+        "isLegacyTable": false,
+        "isLegacyTableWithId": false,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "courier",
+            "displayName": "Courier",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "trackingNumber",
+            "displayName": "Tracking Number",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "status",
+            "displayName": "Status",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "orderId",
+            "displayName": "Order Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "order",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "shipmentId",
+            "displayName": "Shipment Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "shipment",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "UuidExternalIdEntityComputedFieldProvider",
+            "computedFieldValueProviderCtxt": "{}",
+            "required": true,
+            "unique": true,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true
+          }
+        ]
+      },
+      {
+        "singularName": "orderItem",
+        "pluralName": "orderItems",
+        "displayName": "Order Item",
+        "description": "Order Item Model",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "order_item",
+        "userKeyFieldUserKey": "orderItemId",
+        "isChild": true,
+        "enableAuditTracking": true,
+        "enableSoftDelete": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "fields": [
+          {
+            "name": "orderItemId",
+            "displayName": "Order Item Id",
+            "description": null,
+            "type": "computed",
+            "ormType": "varchar",
+            "isSystem": false,
+            "computedFieldValueType": "string",
+            "computedFieldTriggerConfig": [
+              {
+                "moduleName": "ecom",
+                "modelName": "orderItem",
+                "operations": [
+                  "before-insert"
+                ]
+              }
+            ],
+            "computedFieldValueProvider": "UuidExternalIdEntityComputedFieldProvider",
+            "computedFieldValueProviderCtxt": "{}",
+            "required": true,
+            "unique": true,
+            "index": true,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": true,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "quantity",
+            "displayName": "Quantity",
+            "description": null,
+            "type": "int",
+            "ormType": "integer",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "price",
+            "displayName": "Price",
+            "description": null,
+            "type": "decimal",
+            "ormType": "decimal",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": true
+          },
+          {
+            "name": "productId",
+            "displayName": "Product Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "product",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "productVariantId",
+            "displayName": "Product Variant Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": null,
+            "relationCreateInverse": false,
+            "relationCoModelSingularName": "productVariant",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
+          },
+          {
+            "name": "orderId",
+            "displayName": "Order Id",
+            "description": null,
+            "type": "relation",
+            "ormType": "integer",
+            "isSystem": false,
+            "relationType": "many-to-one",
+            "relationCoModelFieldName": "orderItems",
+            "relationCreateInverse": true,
+            "relationCoModelSingularName": "order",
+            "relationCoModelColumnName": null,
+            "relationModelModuleName": "ecom",
+            "relationCascade": "cascade",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "relationJoinTableName": null,
+            "isRelationManyToManyOwner": null,
+            "relationFieldFixedFilter": "",
+            "enableAuditTracking": true
           }
         ]
       }
@@ -611,7 +2240,7 @@
       "modelUserKey": ""
     },
     {
-      "displayName": "Product List Action",
+      "displayName": "Product",
       "name": "product-list-action",
       "type": "solid",
       "domain": "",
@@ -622,6 +2251,162 @@
       "viewUserKey": "product-list-view",
       "moduleUserKey": "ecom",
       "modelUserKey": "product"
+    },
+    {
+      "displayName": "Order",
+      "name": "order-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "order-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "order"
+    },
+    {
+      "displayName": "Category",
+      "name": "category-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "category-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "category"
+    },
+    {
+      "displayName": "Euser",
+      "name": "euser-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "euser-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "euser"
+    },
+    {
+      "displayName": "Address",
+      "name": "address-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "address-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "address"
+    },
+    {
+      "displayName": "Sub Category",
+      "name": "subCategory-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "subCategory-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "subCategory"
+    },
+    {
+      "displayName": "Cart",
+      "name": "cart-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "cart-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "cart"
+    },
+    {
+      "displayName": "Product Variant",
+      "name": "productVariant-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "productVariant-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "productVariant"
+    },
+    {
+      "displayName": "Product Image",
+      "name": "productImage-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "productImage-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "productImage"
+    },
+    {
+      "displayName": "Cart item",
+      "name": "cartItem-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "cartItem-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "cartItem"
+    },
+    {
+      "displayName": "Payment",
+      "name": "payment-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "payment-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "payment"
+    },
+    {
+      "displayName": "Shipment",
+      "name": "shipment-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "shipment-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "shipment"
+    },
+    {
+      "displayName": "Order Item List Action",
+      "name": "orderItem-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "orderItem-list-view",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "orderItem"
     }
   ],
   "menus": [
@@ -634,12 +2419,155 @@
       "parentMenuItemUserKey": ""
     },
     {
+      "displayName": "All Product",
+      "name": "all-product-menu-item",
+      "sequenceNumber": 2,
+      "actionUserKey": "",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": ""
+    },
+    {
       "displayName": "Product",
       "name": "product-menu-item",
       "sequenceNumber": 1,
       "actionUserKey": "product-list-action",
       "moduleUserKey": "ecom",
-      "parentMenuItemUserKey": ""
+      "parentMenuItemUserKey": "all-product-menu-item"
+    },
+    {
+      "displayName": "Product Variant",
+      "name": "productVariant-menu-item",
+      "sequenceNumber": 2,
+      "actionUserKey": "productVariant-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "all-product-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Product Image",
+      "name": "productImage-menu-item",
+      "sequenceNumber": 3,
+      "actionUserKey": "productImage-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "all-product-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Order",
+      "name": "order-menu-item",
+      "sequenceNumber": 3,
+      "actionUserKey": "order-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
+    },
+    {
+      "displayName": "Group",
+      "name": "group-menu-item",
+      "sequenceNumber": 5,
+      "actionUserKey": "",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
+    },
+    {
+      "displayName": "Category",
+      "name": "category-menu-item",
+      "sequenceNumber": 1,
+      "actionUserKey": "category-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "group-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Sub Category",
+      "name": "subCategory-menu-item",
+      "sequenceNumber": 2,
+      "actionUserKey": "subCategory-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "group-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Users",
+      "name": "users-menu-item",
+      "sequenceNumber": 5,
+      "actionUserKey": "",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
+    },
+    {
+      "displayName": "User",
+      "name": "euser-menu-item",
+      "sequenceNumber": 5,
+      "actionUserKey": "euser-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "users-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Address",
+      "name": "address-menu-item",
+      "sequenceNumber": 1,
+      "actionUserKey": "address-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "users-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Users Cart",
+      "name": "users-cart-menu-item",
+      "sequenceNumber": 8,
+      "actionUserKey": "",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
+    },
+    {
+      "displayName": "Cart",
+      "name": "cart-menu-item",
+      "sequenceNumber": 8,
+      "actionUserKey": "cart-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "users-cart-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Cart item",
+      "name": "cartItem-menu-item",
+      "sequenceNumber": 1,
+      "actionUserKey": "cartItem-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "users-cart-menu-item",
+      "iconName": ""
+    },
+    {
+      "displayName": "Payment",
+      "name": "payment-menu-item",
+      "sequenceNumber": 7,
+      "actionUserKey": "payment-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
+    },
+    {
+      "displayName": "Shipment",
+      "name": "shipment-menu-item",
+      "sequenceNumber": 8,
+      "actionUserKey": "shipment-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
+    },
+    {
+      "displayName": "Order Item",
+      "name": "orderItem-menu-item",
+      "sequenceNumber": 1,
+      "actionUserKey": "orderItem-list-action",
+      "moduleUserKey": "ecom",
+      "parentMenuItemUserKey": "",
+      "iconName": ""
     }
   ],
   "views": [
@@ -676,6 +2604,12 @@
             "attrs": {
               "name": "name"
             }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "productImages"
+            }
           }
         ]
       }
@@ -690,8 +2624,1170 @@
       "layout": {
         "type": "form",
         "attrs": {
-          "name": "form-1",
+          "name": "product-form",
           "label": "Product",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "product-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "product-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "general",
+                      "label": "General Info"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "name"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "slug"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "sku"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "description"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "isVisible"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "featured"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "inventory",
+                      "label": "Pricing & Inventory"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "price"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "originalPrice"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "discount"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-4",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "quantity"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "stock"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "shippingClass"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "media-relations",
+                      "label": "Media & Relations"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-3"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-5",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "categoryId"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "productImages"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "productVariants"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "order-list-view",
+      "displayName": "Order",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "order",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "amount"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "address"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderNumber"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "subTotal"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "discount"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "totalAmount"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "tax"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "shippingCharge"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "paymentStatus"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderStatus"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "order-form-view",
+      "displayName": "Order",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "order",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "order-form",
+          "label": "Order",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "order-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "order-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "details",
+                      "label": "Basic Information"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "orderId"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "orderNumber"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "address"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "orderItems"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "financials",
+                      "label": "Financials"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "amount"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "subTotal"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "tax"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-4",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "totalAmount"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "discount"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "shippingCharge"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "status-payment",
+                      "label": "Status & Payment"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-3"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-5",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "paymentStatus"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "orderStatus"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "userId"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "addressId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "category-list-view",
+      "displayName": "Category",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "category",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "name"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "slug"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "description"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "category-form-view",
+      "displayName": "Category",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "category",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "category-form",
+          "label": "Category",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "category-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "category-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "general",
+                      "label": "General Info"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "name"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "slug"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "description"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "products",
+                      "label": "Associated Products"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "products"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "euser-list-view",
+      "displayName": "Euser",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "euser",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "name"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "email"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "phone"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "userId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "role"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "password"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "euser-form-view",
+      "displayName": "Euser",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "euser",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "euser-form",
+          "label": "Euser",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "euser-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "euser-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "account",
+                      "label": "Account Info"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "name"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "email"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "phone"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "userId"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "role"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "password"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "addresses",
+                      "label": "Addresses & Relations"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "address"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "address-list-view",
+      "displayName": "Address",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "address",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "userId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "fullName"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "phone"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "addressLine1"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "city"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "state"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "pincode"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "country"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "address-form-view",
+      "displayName": "Address",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "address",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "address-form",
+          "label": "Address",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "address-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "address-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "contact",
+                      "label": "Contact Info"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "fullName"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "phone"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "userId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "location",
+                      "label": "Location Details"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "addressLine1"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "city"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-4",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "state"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "pincode"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "country"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "subCategory-list-view",
+      "displayName": "Sub Category",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "subCategory",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "name"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "subCategory-form-view",
+      "displayName": "Sub Category",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "subCategory",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Sub Category",
           "className": "grid"
         },
         "children": [
@@ -712,49 +3808,13 @@
                     "attrs": {
                       "name": "group-1",
                       "label": "",
-                      "className": "col-6"
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
                     },
                     "children": [
                       {
                         "type": "field",
                         "attrs": {
                           "name": "name"
-                        }
-                      },
-                      {
-                        "type": "field",
-                        "attrs": {
-                          "name": "price"
-                        }
-                      },
-                      {
-                        "type": "field",
-                        "attrs": {
-                          "name": "originalPrice"
-                        }
-                      },
-                      {
-                        "type": "field",
-                        "attrs": {
-                          "name": "description"
-                        }
-                      },
-                      {
-                        "type": "field",
-                        "attrs": {
-                          "name": "sku"
-                        }
-                      },
-                      {
-                        "type": "field",
-                        "attrs": {
-                          "name": "shippingClass"
-                        }
-                      },
-                      {
-                        "type": "field",
-                        "attrs": {
-                          "name": "isVisible"
                         }
                       }
                     ]
@@ -764,25 +3824,232 @@
                     "attrs": {
                       "name": "group-2",
                       "label": "",
-                      "className": "col-6"
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "cart-list-view",
+      "displayName": "Cart",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "cart",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "cartId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "userId"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cart-form-view",
+      "displayName": "Cart",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "cart",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Cart",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "sheet-1"
+            },
+            "children": [
+              {
+                "type": "row",
+                "attrs": {
+                  "name": "sheet-1"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-1",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
                     },
                     "children": [
                       {
                         "type": "field",
                         "attrs": {
-                          "name": "slug"
+                          "name": "cartId"
                         }
-                      },
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-2",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
                       {
                         "type": "field",
                         "attrs": {
-                          "name": "quantity"
+                          "name": "userId"
                         }
-                      },
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "productVariant-list-view",
+      "displayName": "Product Variant",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "productVariant",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "size"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "color"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "stock"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "price"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "productId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "sku"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "productVariant-form-view",
+      "displayName": "Product Variant",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "productVariant",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Product Variant",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "sheet-1"
+            },
+            "children": [
+              {
+                "type": "row",
+                "attrs": {
+                  "name": "sheet-1"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-1",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
                       {
                         "type": "field",
                         "attrs": {
-                          "name": "discount"
+                          "name": "size"
                         }
                       },
                       {
@@ -794,13 +4061,861 @@
                       {
                         "type": "field",
                         "attrs": {
-                          "name": "images"
+                          "name": "productId"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-2",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "color"
                         }
                       },
                       {
                         "type": "field",
                         "attrs": {
-                          "name": "featured"
+                          "name": "price"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "sku"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "productImage-list-view",
+      "displayName": "Product Image",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "productImage",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "imageId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "productImages"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "productImage-form-view",
+      "displayName": "Product Image",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "productImage",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Product Image",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "sheet-1"
+            },
+            "children": [
+              {
+                "type": "row",
+                "attrs": {
+                  "name": "sheet-1"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-2",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "productImages"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "productId"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "cartItem-list-view",
+      "displayName": "Cart item",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "cartItem",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "cartItemId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "quantity"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "productId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "cartId"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cartItem-form-view",
+      "displayName": "Cart item",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "cartItem",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "cartitem-form",
+          "label": "Cart Item",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "cartitem-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "cartitem-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "details",
+                      "label": "Item Details"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "cartItemId"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "quantity"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "relations",
+                      "label": "Relations"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "productId"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "cartId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "payment-list-view",
+      "displayName": "Payment",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "payment",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "paymentMethod"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "transactionId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "amount"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "status"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "paidAt"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "paymentId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderId"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "payment-form-view",
+      "displayName": "Payment",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "payment",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "payment-form",
+          "label": "Payment",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "payment-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "payment-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "info",
+                      "label": "Payment Info"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "paymentMethod"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "amount"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "paidAt"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "orderId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "status",
+                      "label": "Transaction Status"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "transactionId"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "status"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "paymentId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "shipment-list-view",
+      "displayName": "Shipment",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "shipment",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "courier"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "trackingNumber"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "status"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "shipmentId"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "shipment-form-view",
+      "displayName": "Shipment",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "shipment",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "shipment-form",
+          "label": "Shipment",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "shipment-sheet"
+            },
+            "children": [
+              {
+                "type": "notebook",
+                "attrs": {
+                  "name": "shipment-notebook"
+                },
+                "children": [
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "logistics",
+                      "label": "Logistics"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-1"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-1",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "courier"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "trackingNumber"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-2",
+                              "className": "col-6"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "orderId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "page",
+                    "attrs": {
+                      "name": "status",
+                      "label": "Shipment Status"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "attrs": {
+                          "name": "row-2"
+                        },
+                        "children": [
+                          {
+                            "type": "column",
+                            "attrs": {
+                              "name": "col-3",
+                              "className": "col-12"
+                            },
+                            "children": [
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "status"
+                                }
+                              },
+                              {
+                                "type": "field",
+                                "attrs": {
+                                  "name": "shipmentId"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "orderItem-list-view",
+      "displayName": "Order Item",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "orderItem",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderItemId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "quantity"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "price"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "productId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "productVariantId"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "orderId"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "orderItem-form-view",
+      "displayName": "Order Item",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "ecom",
+      "modelUserKey": "orderItem",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Order Item",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "sheet-1"
+            },
+            "children": [
+              {
+                "type": "row",
+                "attrs": {
+                  "name": "sheet-1"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-1",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "orderItemId"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "price"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "productVariantId"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-2",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "quantity"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "productId"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "orderId"
                         }
                       }
                     ]

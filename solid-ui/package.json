@@ -9,11 +9,12 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "sync-themes": "copyfiles -u 5 \"node_modules/@solidxai/core-ui/dist/resources/themes/**/*\" public",
-    "postinstall": "npm run sync-themes"
+    "postinstall": "npm run sync-themes",
+    "solidx:dev": "npm run dev"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^1.9.7",
-    "@solidxai/core-ui": "^0.1.1",
+    "@solidxai/core-ui": "^0.1.8-beta.19",
     "axios": "^1.13.2",
     "primeflex": "^4.0.0",
     "primeicons": "^7.0.0",
