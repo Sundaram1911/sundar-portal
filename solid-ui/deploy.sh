@@ -1,21 +1,27 @@
 #!/usr/bin/env bash
 set -e
 
-echo "▶ Starting UI deployment..."
+echo "🚀 Starting clean snapshot deployment for solid-ui..."
 
-echo "▶ Removing package-lock.json..."
-sudo rm -f package-lock.json
+# 1. Clean up any previous temporary Git metadata
+rm -rf .git
 
-echo "▶ Removing @solidstarters packages from node_modules..."
-sudo rm -rf node_modules/@solidstarters
+# 2. Initialize a clean temporary local repository
+git init
 
-echo "▶ Removing existing dist build..."
-sudo rm -rf dist
+# 3. Add the Hugging Face Space remote
+git remote add hf-ui https://huggingface.co/spaces/sundar-19/sundar-ui
 
-echo "▶ Installing Solid Core UI from local tarball..."
-npm i /opt/gitco/javascript/solid-core-ui/solidstarters-solid-core-ui-1.1.211.tgz
+# 4. Stage and commit all frontend files (excludes tgz because of .gitignore)
+git add .
+git commit -m "deploy: clean frontend snapshot"
 
-echo "▶ Building UI (Vite build)..."
-npm run build
+# 5. Force push directly to the Hugging Face main branch
+echo "📤 Uploading files to Hugging Face..."
+git push -f hf-ui HEAD:refs/heads/main
 
-echo "✅ UI deployment complete"
+# 6. Clean up temporary local Git metadata
+rm -rf .git
+
+echo "✅ solid-ui successfully pushed to Hugging Face Space!"
+echo "👉 Track your build at: https://huggingface.co/spaces/sundar-19/sundar-ui"
