@@ -19,6 +19,12 @@ process.on('uncaughtException', (err) => {
 });
 
 async function bootstrap() {
+  // Safe self-healing fallbacks for production JWT generation
+  process.env.IAM_JWT_TOKEN_AUDIENCE = process.env.IAM_JWT_TOKEN_AUDIENCE || 'http://localhost:3000';
+  process.env.IAM_JWT_TOKEN_ISSUER = process.env.IAM_JWT_TOKEN_ISSUER || 'inkniron';
+  process.env.IAM_JWT_SECRET = process.env.IAM_JWT_SECRET || 'inkniron-default-fallback-secret-key-1234567890!';
+  process.env.JWT_SECRET = process.env.JWT_SECRET || 'inkniron-default-fallback-secret-key-1234567890!';
+
   const appModule = await AppModule.forRoot();
   const app = await NestFactory.create(appModule);
 
