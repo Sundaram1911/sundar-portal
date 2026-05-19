@@ -39,8 +39,8 @@ async function bootstrap() {
   // const app = await NestFactory.create(AppModule);
   app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
 
-  // Making the port dynamic
-  const port = process.env.PORT || 3000;
+  // Making the port dynamic (falling back to Hugging Face's default port 7860)
+  const port = process.env.PORT || 7860;
 
   app.setGlobalPrefix('api');
   // Middleware to parse deeply nested queries
@@ -107,6 +107,6 @@ async function bootstrap() {
     return parseInt(val)
   });
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
 }
 bootstrap();
