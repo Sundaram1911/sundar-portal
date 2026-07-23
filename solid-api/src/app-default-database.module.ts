@@ -74,6 +74,7 @@ const coreEntities = getEntitiesFromExports(SolidCoreModuleExports);
                     logging: parseBooleanEnv('DEFAULT_DATABASE_LOGGING'),
                     logger: parseBooleanEnv('DEFAULT_DATABASE_LOGGING') ? new WinstonTypeORMLogger(logger) : undefined,  // Pass in the custom WinstonLogger
                     namingStrategy: new SnakeNamingStrategy(),
+                    ssl: (process.env.DEFAULT_DATABASE_SSL === 'true' || parseBooleanEnv('DEFAULT_DATABASE_SSL')) ? { rejectUnauthorized: false } : undefined,
                     // subscribers: subscribers
                 }
             },

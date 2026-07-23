@@ -29,7 +29,11 @@ async function bootstrap() {
   const app = await NestFactory.create(appModule);
 
   // Enable Helmet middleware for security
-  app.use(helmet(buildDefaultSecurityHeaderOptions()));
+  const securityOptions = buildDefaultSecurityHeaderOptions() as any;
+  if (securityOptions) {
+    securityOptions.crossOriginResourcePolicy = { policy: "cross-origin" };
+  }
+  app.use(helmet(securityOptions));
 
   // Enable Permission policy header
   app.use((req: Request, _res: Response, next: NextFunction) => {

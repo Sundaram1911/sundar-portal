@@ -8,6 +8,7 @@ rm -rf .git
 
 # 2. Initialize a clean temporary local repository
 git init
+git lfs install --local
 
 # 3. Add the Hugging Face Space remote
 git remote add hf https://huggingface.co/spaces/sundar-19/sundar-app
