@@ -19,11 +19,21 @@ process.on('uncaughtException', (err) => {
 });
 
 async function bootstrap() {
+  // Safe self-healing fallbacks for production JWT generation
+  process.env.IAM_JWT_TOKEN_AUDIENCE = process.env.IAM_JWT_TOKEN_AUDIENCE || 'http://localhost:3000';
+  process.env.IAM_JWT_TOKEN_ISSUER = process.env.IAM_JWT_TOKEN_ISSUER || 'inkniron';
+  process.env.IAM_JWT_SECRET = process.env.IAM_JWT_SECRET || 'inkniron-default-fallback-secret-key-1234567890!';
+  process.env.JWT_SECRET = process.env.JWT_SECRET || 'inkniron-default-fallback-secret-key-1234567890!';
+
   const appModule = await AppModule.forRoot();
   const app = await NestFactory.create(appModule);
 
   // Enable Helmet middleware for security
-  app.use(helmet(buildDefaultSecurityHeaderOptions()));
+  const securityOptions = buildDefaultSecurityHeaderOptions() as any;
+  if (securityOptions) {
+    securityOptions.crossOriginResourcePolicy = { policy: "cross-origin" };
+  }
+  app.use(helmet(securityOptions));
 
   // Enable Permission policy header
   app.use((req: Request, _res: Response, next: NextFunction) => {
@@ -39,8 +49,8 @@ async function bootstrap() {
   // const app = await NestFactory.create(AppModule);
   app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
 
-  // Making the port dynamic
-  const port = process.env.PORT || 3000;
+  // Making the port dynamic (falling back to Hugging Face's default port 7860)
+  const port = process.env.PORT || 7860;
 
   app.setGlobalPrefix('api');
   // Middleware to parse deeply nested queries
@@ -107,6 +117,6 @@ async function bootstrap() {
     return parseInt(val)
   });
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
 }
 bootstrap();

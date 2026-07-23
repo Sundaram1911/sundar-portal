@@ -88,7 +88,6 @@ export class OrderService extends CRUDService<Order>{
         orderStatus: createDto.orderStatus ?? 'placed',
         orderNumber: createDto.orderNumber,
         ...(createDto.userIdId ? { userId: { id: createDto.userIdId } as any } : {}),
-        ...(createDto.addressIdId ? { addressId: { id: createDto.addressIdId } as any } : {}),
       });
       const savedOrder = await tm.save(Order, orderEntity);
 

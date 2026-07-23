@@ -1,4 +1,4 @@
-import { IsInt,IsOptional, IsString, ValidateNested, IsArray, IsNotEmpty } from 'class-validator';
+import { IsInt,IsOptional, IsString, ValidateNested, IsArray } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { UpdateAddressDto } from 'src/ecom/dtos/update-address.dto';
@@ -13,7 +13,6 @@ export class UpdateEuserDto {
     @ApiProperty()
     name: string;
 
-    @IsNotEmpty()
     @IsOptional()
     @IsString()
     @ApiProperty()

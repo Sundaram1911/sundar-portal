@@ -32,13 +32,13 @@ RUN npm ci --only=production
 # Copy compiled files and source directory from builder stage
 COPY --from=builder /usr/src/app/dist ./dist
 COPY --from=builder /usr/src/app/src ./src
-
+COPY --from=builder /usr/src/app/media-files-storage ./media-files-storage
 
 # Create dynamic storage folders just in case
-RUN mkdir -p uploads media-uploads media-files-storage logs
+RUN mkdir -p uploads media-uploads logs
 
-# Expose port (default NestJS 3000, can be overridden by PORT env)
-EXPOSE 3000
+# Expose port (default NestJS 7860 for Hugging Face)
+EXPOSE 7860
 
 # Start the server
 CMD ["node", "dist/main.js"]
